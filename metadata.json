@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Singida Biology Teachers Organization SIBITO",
+  "description": "Official portal for Singida Biology Teachers\u0027 Organization (SIBITO) - empowering biology educators, sharing practical training, low-cost lab alternatives, revision materials, and regional student symposia across Singida, Tanzania.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

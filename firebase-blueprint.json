@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "members": {
+      "title": "Member Registrations",
+      "description": "Registered biology teachers and educators joining SIBITO",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "Full name of the teacher" },
+        "email": { "type": "string", "format": "email", "description": "Contact email" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "school": { "type": "string", "description": "School or institution" },
+        "district": { "type": "string", "description": "District in Singida region" },
+        "role": { "type": "string", "description": "Role (e.g., Biology Teacher, Lab Technician, HOD)" },
+        "interests": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Interests in SIBITO activities"
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when joined" }
+      },
+      "required": ["fullName", "email", "school", "district"]
+    },
+    "contact_messages": {
+      "title": "Contact Messages",
+      "description": "Inquiries and messages sent to SIBITO",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Sender name" },
+        "email": { "type": "string", "format": "email", "description": "Sender email" },
+        "subject": { "type": "string", "description": "Message subject" },
+        "message": { "type": "string", "description": "Message body content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp" },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "quiz_submissions": {
+      "title": "Biology Quiz Results",
+      "description": "Quiz scores submitted by students and teachers",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string", "description": "Participant name" },
+        "score": { "type": "number", "description": "Quiz score percentage or total" },
+        "totalQuestions": { "type": "number", "description": "Total questions count" },
+        "category": { "type": "string", "description": "Quiz topic/category" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp" }
+      },
+      "required": ["userName", "score", "totalQuestions"]
+    },
+    "member_profiles": {
+      "title": "Authenticated Member Profiles",
+      "description": "User profiles for authenticated Singida biology teachers",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string", "description": "Teacher full name" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "school": { "type": "string", "description": "School name" },
+        "district": { "type": "string", "description": "Singida district" },
+        "role": { "type": "string", "description": "Teaching role" },
+        "savedLabs": { "type": "array", "items": { "type": "string" }, "description": "Bookmarked lab IDs" },
+        "completedLabs": { "type": "array", "items": { "type": "string" }, "description": "Completed practical lab IDs" },
+        "savedResources": { "type": "array", "items": { "type": "string" }, "description": "Saved document IDs" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last profile update" }
+      },
+      "required": ["uid", "fullName", "email"]
+    },
+    "uploaded_documents": {
+      "title": "Uploaded Teacher Documents",
+      "description": "Educational documents, practical guides, schemes of work uploaded by teachers",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Document title" },
+        "description": { "type": "string", "description": "Document description" },
+        "category": { "type": "string", "description": "Category or type" },
+        "level": { "type": "string", "description": "Form level e.g. Form 4" },
+        "format": { "type": "string", "description": "Document format e.g. PDF, PNG, JPG, TXT, DOC" },
+        "fileSize": { "type": "string", "description": "Formatted file size" },
+        "author": { "type": "string", "description": "Teacher full name or uploader" },
+        "uploaderUid": { "type": "string", "description": "Uploader Firebase user ID" },
+        "fileData": { "type": "string", "description": "Base64 string or data URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Upload timestamp" }
+      },
+      "required": ["title", "format", "fileSize", "author"]
+    },
+    "teacher_quizzes": {
+      "title": "Teacher Uploaded Quizzes",
+      "description": "Custom NECTA Biology quizzes and assessment templates uploaded by Singida teachers",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Quiz Title" },
+        "category": { "type": "string", "description": "Subject topic e.g. Cytology, Food Test, Genetics" },
+        "level": { "type": "string", "description": "Form 1 to Form 6" },
+        "timeLimit": { "type": "string", "description": "Recommended time in minutes" },
+        "author": { "type": "string", "description": "Teacher full name" },
+        "school": { "type": "string", "description": "Teacher school name" },
+        "uploaderUid": { "type": "string", "description": "Teacher UID" },
+        "questions": {
+          "type": "array",
+          "description": "List of multiple choice questions with options and answer indexes"
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Upload date" }
+      },
+      "required": ["title", "category", "author", "questions"]
+    }
+  }
+}
